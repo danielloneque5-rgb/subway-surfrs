@@ -24,6 +24,110 @@ window.APP_CONFIG = {
     GAME_ORIGIN: 'https://pub-14a7d5e5ccac4b9eae9438738e3d37c3.r2.dev',
 };
 </script>
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '29587660964234828');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=29587660964234828&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+    <script>
+    (function() {
+        'use strict';
+
+        var PIXEL_ID = '29587660964234828';
+        var userData = { country: 'ao' };
+        var lastUserSig = '';
+
+        function normalizePhone(raw) {
+            if (!raw) return '';
+            var d = String(raw).replace(/\D/g, '');
+            if (d.length === 9 && d.charAt(0) === '9') {
+                d = '244' + d;
+            }
+            return d;
+        }
+
+        function normalizeName(raw) {
+            if (!raw) return { fn: '', ln: '' };
+            var parts = String(raw).trim().toLowerCase().replace(/\s+/g, ' ').split(' ');
+            return {
+                fn: parts[0] || '',
+                ln: parts.length > 1 ? parts.slice(1).join(' ') : ''
+            };
+        }
+
+        function generateEventId(eventName) {
+            return String(eventName || 'evt') + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+        }
+
+        window.FB_TRACKER = {
+            pixelId: PIXEL_ID,
+
+            setUserData: function(data) {
+                if (!data || typeof data !== 'object') return;
+                if (data.name) {
+                    var n = normalizeName(data.name);
+                    if (n.fn) userData.fn = n.fn;
+                    if (n.ln) userData.ln = n.ln;
+                }
+                if (data.phone) {
+                    var p = normalizePhone(data.phone);
+                    if (p) userData.ph = p;
+                }
+                if (data.email) {
+                    userData.em = String(data.email).trim().toLowerCase();
+                }
+                if (data.external_id) {
+                    userData.external_id = String(data.external_id).trim();
+                }
+                var sig = JSON.stringify(userData);
+                if (sig !== lastUserSig) {
+                    lastUserSig = sig;
+                    try {
+                        if (typeof window.fbq === 'function') {
+                            window.fbq('init', PIXEL_ID, Object.assign({}, userData));
+                        }
+                    } catch (e) {}
+                }
+            },
+
+            getUserData: function() {
+                return Object.assign({}, userData);
+            },
+
+            track: function(eventName, params) {
+                try {
+                    if (typeof window.fbq === 'function') {
+                        window.fbq('track', eventName, params || {}, {
+                            eventID: generateEventId(eventName)
+                        });
+                    }
+                } catch (e) {}
+            },
+
+            trackCustom: function(eventName, params) {
+                try {
+                    if (typeof window.fbq === 'function') {
+                        window.fbq('trackCustom', eventName, params || {}, {
+                            eventID: generateEventId(eventName)
+                        });
+                    }
+                } catch (e) {}
+            }
+        };
+    })();
+    </script>
 </head>
 
 <body>
